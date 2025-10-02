@@ -1,5 +1,5 @@
 import sys
-import logging
+import src.logger import logging
 
 def error_message_detail(error, error_detail:sys):
     _,_,exc_tb =  error_detail.exc_info()
@@ -23,3 +23,4 @@ if __name__ == "__main__":
     except Exception as e:
         logging.info("Devide by zeri")
         raise CustomException(e,sys)
+    
