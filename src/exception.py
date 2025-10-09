@@ -1,14 +1,20 @@
 import sys
-import src.logger import logging
+from src.logger import logging
 
 def error_message_detail(error, error_detail:sys):
-    _,_,exc_tb =  error_detail.exc_info()
-    file_name = exc_tb.tb_frame.f_code.co_filename
-    error_message = "Error occured in python script name [{0}] line number [{1}] error message [{2}]".format(
-    file_name.exc_tb.tb_lineno,str(error)
-    )
-    return error_message
+    # Unpack the traceback object (exc_tb) from the sys.exc_info() tuple
+    # Note: error_detail here is the 'sys' module you passed in the call.
+    _, _, exc_tb = error_detail.exc_info() 
     
+    # Extract details from the traceback object
+    file_name = exc_tb.tb_frame.f_code.co_filename
+    line_number = exc_tb.tb_lineno
+    
+    # Construct the final error message
+    # Note: Use f-string or .format() correctly, ensuring all three placeholders are used.
+    error_message = f"Error occurred in python script name [{file_name}] line number [{line_number}] error message [{str(error)}]"
+
+    return error_message
 class CustomException(Exception):
     def __init__(self,error_message, error_detail:sys):
         super().__init__(error_message)
